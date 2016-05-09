@@ -13,3 +13,10 @@ Closures can be applied just like any lambda-term. Eliminators are also closures
     split :: (a -> b -> t) -> a * b -> t
     split := \f. { \p. p f }[f]
 
+such that the eliminator can be applied as a function.
+
+    f :: a * b -> t
+    p :: a * b
+    ==> f p :: t
+
+Such an application may trigger the destruction of both the value and its eliminator.
