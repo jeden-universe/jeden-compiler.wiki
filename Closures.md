@@ -2,13 +2,14 @@ Jeden Core is based on lambda calculus. In the actual implementation, most objec
 
 A closure is denoted as a lambda-term enclosed in curly brackets. For example, the function `pair`, with explicit closures, becomes
 
-    pair := \x y. { \f. f x y , x , y }
+    pair := \x y. { \f. f x y }[x,y]
 
-meaning that it takes two arguments and produces a closure.  All values are closures, i.e., records with a lambda-term as head term.
+meaning that it takes two arguments and produces a closure.  All values are closures, i.e., records with a lambda-term as head term. The type system also has explicit notation for closures. The type of pairs is denoted
 
-Lambda abstractions can take closures as arguments, in which case they must be tagged as such.
+    a * b ::= { (a -> b -> t) -> t }[a,b]
 
-    split :: (x -> y -> t) -> x * y -> t
-    split := \f {p}. p f
+Closures can be applied just like any lambda-term. Eliminators are also closures
 
-A closure can only be applied to another term. It cannot be unpacked.
+    split :: (a -> b -> t) -> a * b -> t
+    split := \f. { \p. p f }[f]
+
