@@ -20,7 +20,7 @@ Algorithm C is succinctly presented as
            = inst (Δ ⊦ τ)                 if Γ(x) = Δ ⊦ τ
 
     C(Γ,λx. M) = Δ \ x ⊦ τ' → τ           if Δ(x) = τ'
-               = Δ ⊦ α → τ ; α new        if x ∉ dom(Γ)
+               = Δ ⊦ α → τ ; α new        if x ∉ dom(Δ)
         where Δ ⊦ τ = C(Γ,M)
 
     C(Γ, M N) = Δ ⊦ τ
