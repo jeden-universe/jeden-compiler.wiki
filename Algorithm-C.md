@@ -16,17 +16,17 @@ The produced typing contains the type of all free variables of the supplied expr
 
 Algorithm C is succinctly presented as
 
-    C(Γ,x) = (x : α) ⊦ α  ; α new         if x ∉ dom(Γ)
+    C(Γ,x) = {x : α} ⊦ α ; α new          if x ∉ dom(Γ)
            = inst (Δ ⊦ τ)                 if Γ(x) = Δ ⊦ τ
 
-    C(Γ,λx. M) = Δ \ x ⊦ τ' → τ           if x : τ' ∈ Δ
-               = Δ ⊦ α → τ'               if x ∉ dom(Γ)
+    C(Γ,λx. M) = Δ \ x ⊦ τ' → τ           if Δ(x) = τ'
+               = Δ ⊦ α → τ ; α new        if x ∉ dom(Γ)
         where Δ ⊦ τ = C(Γ,M)
 
     C(Γ, M N) = Δ ⊦ τ
         where Δ1 ⊦ τ1 = C(Γ,M)
               Δ2 ⊦ τ2 = C(Γ,N)
-              Σ = U(τ2 → β ⊑ τ1)   ; β new (temporary)
+              Σ = U(τ2 → β ⊑ τ1) ; β new (temporary)
               Δ = Δ1 ⊔ Σ Δ2
               τ = Σ β
 
