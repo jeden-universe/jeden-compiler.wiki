@@ -1,13 +1,13 @@
 The category of terms is the structure
 
-  * objects are (pointless) types
-  * morphisms are typed closed lambda terms
-  * identity on object `X` is the morphism `λx. x : X → X`
-  * composition is given by a morphism `λg f x. g (f x) : (b → c) → (a → b) → a → c`
+  * objects are classes of closed typeable terms, categorized by a type
+  * morphisms are closed typeable lambda terms tagged with a Hom-class `λx. M : Hom(X,Y)`
+  * identity on object `X` is the morphism `λx. x : Hom(X,X)`
+  * composition of morphisms `f : Hom(A,B)` and `g : Hom(B,C)` is given by `λg f x. g (f x) : Hom(A,C)`
 
-There is subtlety in the interpretation of type variables, clarified by the notion of _typing scope_. Variables belonging to the same typing scope are said to be _related_. Two related variables of the same name refer to the same type. Variables belonging to different typing scopes are _unrelated_. Two unrelated variables of the same name refer to different types.
+Type substitution constitutes an endofunctor. Given the morphism `f : Hom(A,B)` and a substitution `Σ`, `f : Hom(Σ A,Σ B)` is also a morphism of the category. Substitution preserves compositions.
 
-The category is _closed_, with structure
+The category is _closed_. Both objects and morphisms are closed typeable terms. The closed structure is given by
 
   * internal hom functor
 
