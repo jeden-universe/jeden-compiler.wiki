@@ -1,0 +1,41 @@
+# Abstract Syntax
+
+## Phase 1
+The following syntax represents the first incarnation of a Jeden parse tree. It is essentially a list of statements in the same order as found in the source.
+
+    Module          ::= Module ( ModName, [Statement] )
+
+    Statement       ::= TypeDef  ( Global, Type )
+                     |  TermDecl ( Global, Type )
+                     |  TermDef  ( Global, Lambda )
+    
+    Type            ::= TyVar ( Local )
+                     |  TyFun ( Type, Type )
+    
+    Lambda          ::= Var ( Local )
+                     |  Abs ( Local, Lambda )
+                     |  App ( Lambda, Lambda ) 
+    
+    Global          ::= Global ( Ident, Position )
+    Local           ::= Local  ( Ident, Position )
+    
+    Ident           ::= ALPHA ALPHANUM+
+
+## Phase 2
+
+The list of statements is transformed into a dictionary. Term declarations and definitions are gathered together. Duplicate global symbols are detected. At the end of this phase, each global symbol is assigned its meaning (semantics).
+
+    Globals         ::= Globals  ( Global -> Meaning )
+
+    Meaning         ::= TypeDef  ( Type, Position )
+                     |  TermDecl ( Type, Position )
+                     |  TermDef  ( Type, Lambda, Position )
+
+## Phase 3
+
+All global definitions are checked for their validity. Type definitions are checked to be well-formed. Term definitions are checked to be well-typed.
+
+[Algorithm C] used for type-checking requires a working dictionary represented by the following data structure.
+
+    Locals          ::= Locals   ( Local -> ... )
+
