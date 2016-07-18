@@ -35,7 +35,13 @@ The list of statements is transformed into a dictionary. Term declarations and d
 
 All global definitions are checked for their validity. Type definitions are checked to be well-formed. Term definitions are checked to be well-typed.
 
-[Algorithm C] used for type-checking requires a working dictionary represented by the following data structure.
+[Algorithm-C] used for type-checking requires a the following data structures.
 
-    Locals          ::= Locals   ( Local -> ... )
+    Context          ::= Context  ( Local -> Typing )
+    Typing           ::= Typing   ( Local -> (Local -> Type,Type) )
 
+At the completion of type-checking, variables in lambda terms are annotated with type information. The Globals dictionary is updated to use this data structure in term definitions.
+
+    Lambda           ::= Var      ( Local, Type )
+                      |  Abs      ( Local, Type, Lambda )
+                      |  App      ( Lambda, Lambda )
