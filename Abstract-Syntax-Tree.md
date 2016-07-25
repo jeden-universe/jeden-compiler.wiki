@@ -37,8 +37,8 @@ All global definitions are checked for their validity. Type definitions are chec
 
 [[Algorithm C]] used for type-checking requires a the following data structures.
 
-    Context          ::= Context  ( Local -> Typing )
-    Typing           ::= Typing   ( Local -> (Local -> Type,Type) )
+    Context          ::= Context  ( Global -> Typing )
+    Typing           ::= Typing   ( Local -> Type, Type )
 
 At the completion of type-checking, variables in lambda terms are annotated with type information. The Globals dictionary is updated to use this data structure in term definitions.
 
